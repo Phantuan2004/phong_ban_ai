@@ -1,0 +1,14 @@
+# Biến môi trường & API keys
+.env
+
+# Dependencies
+node_modules/
+
+# Profile trình duyệt Playwright / Chrome CDP (chứa cookie đăng nhập)
+.pw-profile/
+.chrome-cdp/
+
+# File tạm & log
+*.log
+.DS_Store
+Thumbs.db

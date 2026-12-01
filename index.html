@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Phòng ban AI 3D</title>
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/ai.css">
+</head>
+
+<body>
+    <div class="panel">
+        <h1>Phòng Sản phẩm</h1>
+        <p>Giữa: phòng Sản phẩm. Phải: studio YouTube. Trái: phòng điều hành của Sếp tổng. Mỗi phòng có một trưởng phòng.</p>
+        <div class="bar"><button id="bRot" aria-pressed="true">Tự xoay</button><button id="bNight"
+                aria-pressed="false">Ban đêm</button><button id="bRos" aria-pressed="true">Bảng nhân sự</button><button
+                id="bPan" aria-pressed="false">Kéo trái để xoay</button><button id="bReset">Toàn cảnh</button></div>
+        <div class="bar"><button data-go="ceo">Phòng điều hành</button><button data-go="prod">Phòng Sản
+                phẩm</button><button data-go="yt">Studio YouTube</button></div>
+        <div class="ai-box">
+            <div class="ai-row">
+                <input id="aiTopic" class="ai-in" type="text"
+                    placeholder="Giao việc cho Sếp tổng (vd: Tìm ý tưởng video AI...)"
+                    value="Tìm ý tưởng và lên kế hoạch sản xuất 1 video YouTube hấp dẫn về ứng dụng AI trong công việc hàng ngày">
+            </div>
+            <div class="ai-row">
+                <button id="bAiRun" class="btn-p">Giao việc CEO → YouTube</button>
+                <button id="bAiOut" aria-pressed="false">Hồ sơ AI</button>
+                <button id="bAiCfg">Cài đặt AI</button>
+            </div>
+        </div>
+    </div>
+    <div class="panel" id="log">
+        <h2>Quy trình · hoàn thành: <span id="n">0</span></h2>
+        <div class="r"><i style="background:#ffc83d"></i>Sếp đi giao việc cho quản lý</div>
+        <div class="r"><i style="background:#4d8dff"></i>Quản lý chia task cho thành viên</div>
+        <div class="r"><i style="background:#35d07f"></i>Thành viên mang bản sang QA test</div>
+        <div class="r"><i style="background:#b07cff"></i>QA mang báo cáo cho sếp</div>
+        <div class="r"><i style="background:#ff3b3b"></i>Studio YouTube: ý tưởng, quay, dựng, đăng</div>
+        <div id="lg"></div>
+    </div>
+    <div class="panel" id="ros">
+        <h2>Bảng nhân sự</h2>
+        <div id="rl"></div>
+    </div>
+    <div class="panel" id="aiOut">
+        <div class="ai-head">
+            <h2 style="margin:0">Hồ sơ dự án AI (CEO → YouTube)</h2>
+            <button id="bAiClose" style="padding:3px 8px">Đóng</button>
+        </div>
+        <p id="aiStatus">Nhập yêu cầu ở góc trái và bấm "Giao việc CEO → YouTube".</p>
+        <div id="aiCards"></div>
+    </div>
+    <div id="aiCfgBack">
+        <div class="panel" id="aiCfg">
+            <div class="ai-head">
+                <h2 style="margin:0">Cài đặt AI (Local + Web + API Free)</h2>
+                <button id="bCfgClose" style="padding:3px 8px">Đóng</button>
+            </div>
+            <p>Khóa API chỉ lưu trên trình duyệt của bạn (<code>localStorage</code>). Bạn có thể chọn nhanh file
+                <code>.env</code> để nạp key tự động.</p>
+            <div class="bar" style="margin-top:8px">
+                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+                    <input id="fEnv" type="file" accept=".env,.txt" style="display:none">
+                    <span style="border:1px solid var(--bd);border-radius:8px;padding:5px 10px">Nạp file .env</span>
+                </label>
+                <span id="envMsg" style="font-size:12px;color:var(--mut)"></span>
+            </div>
+            <div class="cfg-grid">
+                <div class="cfg-f"><label>Ollama Local URL (cho CEO qwen2.5:3b)</label><input id="cOllamaUrl"
+                        value="http://localhost:11434"></div>
+                <div class="cfg-f"><label>Playwright Bridge URL (Gemini / ChatGPT Web)</label><input id="cBridgeUrl"
+                        value="http://127.0.0.1:3456"></div>
+                <div class="cfg-f"><label>GEMINI_API Key</label><input id="cGeminiKey" type="password"
+                        placeholder="AIza..."></div>
+                <div class="cfg-f"><label>GROQ_API Key</label><input id="cGroqKey" type="password"
+                        placeholder="gsk_..."></div>
+                <div class="cfg-f full"><label>OPEN_ROUTER_API Key</label><input id="cOrKey" type="password"
+                        placeholder="sk-or-v1-..."></div>
+            </div>
+            <h2 style="margin-top:12px">Phân công AI theo nhân sự</h2>
+            <div id="cfgRoles" class="cfg-grid"></div>
+            <div class="bar" style="justify-content:flex-end;margin-top:12px">
+                <button id="bCfgSave" class="btn-p">Lưu cài đặt</button>
+            </div>
+        </div>
+    </div>
+    <div class="panel" id="fc"></div>
+    <div class="tip" id="tip"></div>
+    <div class="hint">Kéo trái: di chuyển · Giữ nút con lăn (hoặc chuột phải) và kéo: xoay · Cuộn: zoom tại con trỏ ·
+        WASD hoặc phím mũi tên: đi, giữ Shift để chạy nhanh · Nhấp đúp: bay tới đó</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="src/office3d.js"></script>
+    <script src="src/ai-config.js"></script>
+    <script src="src/ai-client.js"></script>
+    <script src="src/ai-workflow.js"></script>
+</body>
+
+</html>
