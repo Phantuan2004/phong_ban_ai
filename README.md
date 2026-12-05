@@ -6,7 +6,7 @@ Mô phỏng văn phòng 3D (Three.js) kết hợp quy trình làm việc AI theo
 
 - `index.html` — Trang chạy chính của ứng dụng AI.
 - `styles/`
-  - `base.css` — Giao diện nền 3D (tách từ `main.html`).
+  - `base.css` — Giao diện nền 3D (tách từ file giao diện gốc do bạn cung cấp).
   - `ai.css` — Giao diện khung giao việc, Hồ sơ AI, Cài đặt AI.
 - `src/`
   - `office3d.js` — Toàn bộ cảnh 3D, nhân vật, đường đi, camera, bảng nhân sự.
@@ -15,7 +15,6 @@ Mô phỏng văn phòng 3D (Three.js) kết hợp quy trình làm việc AI theo
   - `ai-workflow.js` — Quy trình 4 bước `CEO → YouTube`.
 - `bridge.mjs` — Server Playwright kết nối Chrome CDP (`http://127.0.0.1:3456`) để dùng Gemini Web & ChatGPT Web.
 - `open-chrome.bat` — Script mở Chrome thường với cổng CDP `9222` và profile riêng `.chrome-cdp`.
-- `main.html` — **File giao diện 3D thuần (không dùng để chạy AI)**. Khi có bản thiết kế giao diện 3D mới, cập nhật vào `main.html` rồi đồng bộ phần CSS/JS sang `styles/base.css`, `src/office3d.js` và `index.html`.
 
 ---
 

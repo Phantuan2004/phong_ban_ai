@@ -10,14 +10,18 @@
 </head>
 
 <body>
-    <div class="panel">
-        <h1>Phòng Sản phẩm</h1>
-        <p>Giữa: phòng Sản phẩm. Phải: studio YouTube. Trái: phòng điều hành của Sếp tổng. Mỗi phòng có một trưởng phòng.</p>
-        <div class="bar"><button id="bRot" aria-pressed="true">Tự xoay</button><button id="bNight"
-                aria-pressed="false">Ban đêm</button><button id="bRos" aria-pressed="true">Bảng nhân sự</button><button
-                id="bPan" aria-pressed="false">Kéo trái để xoay</button><button id="bReset">Toàn cảnh</button></div>
-        <div class="bar"><button data-go="ceo">Phòng điều hành</button><button data-go="prod">Phòng Sản
-                phẩm</button><button data-go="yt">Studio YouTube</button></div>
+    <div id="tb">
+        <button class="ib" id="tAi" aria-pressed="true" aria-label="Giao việc AI" title="Giao việc AI">🤖</button>
+        <button class="ib" id="tI" aria-pressed="false" aria-label="Thông tin và điều khiển" title="Thông tin và điều khiển">ⓘ</button>
+        <button class="ib" id="tL" aria-pressed="false" aria-label="Bảng quy trình" title="Bảng quy trình">📋</button>
+        <button class="ib" id="tR" aria-pressed="false" aria-label="Bảng nhân sự" title="Bảng nhân sự">👥</button>
+        <button class="ib" id="tD" aria-label="Dashboard" title="Dashboard">📊</button>
+        <button class="ib" id="tM" aria-pressed="true" aria-label="Chuyển giữa góc nhìn nhập vai và bản đồ (phím M)" title="Nhập vai CEO / bản đồ (M)">🎮</button>
+        <button class="ib" id="tV" aria-pressed="false" aria-label="Đổi góc nhìn thứ nhất hoặc thứ ba (phím V)" title="Góc nhìn thứ nhất / thứ ba (V)">👁</button>
+    </div>
+
+    <div class="panel show" id="aiPanel">
+        <h2>Giao việc AI · CEO → YouTube</h2>
         <div class="ai-box">
             <div class="ai-row">
                 <input id="aiTopic" class="ai-in" type="text"
@@ -31,6 +35,26 @@
             </div>
         </div>
     </div>
+
+    <div class="panel" id="info">
+        <h1>Phòng Sản phẩm</h1>
+        <p>Từ trái sang: phòng điều hành, phòng Sản phẩm, studio YouTube, phòng nghỉ. Mỗi phòng ban có một trưởng phòng.</p>
+        <div class="bar">
+            <button id="bDb">📊 Dashboard</button>
+            <button id="bRot" aria-pressed="true">Tự xoay</button>
+            <button id="bNight" aria-pressed="false">Ban đêm</button>
+            <button id="bRos" aria-pressed="false">Bảng nhân sự</button>
+            <button id="bPan" aria-pressed="false">Kéo trái để xoay</button>
+            <button id="bReset">Toàn cảnh</button>
+        </div>
+        <div class="bar">
+            <button data-go="ceo">Phòng điều hành</button>
+            <button data-go="prod">Phòng Sản phẩm</button>
+            <button data-go="yt">Studio YouTube</button>
+            <button data-go="rest">Phòng nghỉ</button>
+        </div>
+    </div>
+
     <div class="panel" id="log">
         <h2>Quy trình · hoàn thành: <span id="n">0</span></h2>
         <div class="r"><i style="background:#ffc83d"></i>Sếp đi giao việc cho quản lý</div>
@@ -40,18 +64,53 @@
         <div class="r"><i style="background:#ff3b3b"></i>Studio YouTube: ý tưởng, quay, dựng, đăng</div>
         <div id="lg"></div>
     </div>
+
     <div class="panel" id="ros">
         <h2>Bảng nhân sự</h2>
         <div id="rl"></div>
     </div>
+
+    <div class="panel" id="fc"></div>
+
+    <div id="db">
+        <header>
+            <div>
+                <h1>Dashboard điều hành</h1>
+                <p class="m">Công việc đang làm và đã hoàn thành của cả công ty, cập nhật theo thời gian thực.</p>
+            </div>
+            <div class="bar" style="margin:0">
+                <select id="df" aria-label="Lọc theo phòng ban">
+                    <option value="">Tất cả phòng ban</option>
+                    <option>Điều hành</option>
+                    <option>Sản phẩm</option>
+                    <option>YouTube</option>
+                </select>
+                <button id="dx">Quay lại cảnh 3D</button>
+            </div>
+        </header>
+        <div class="kp" id="dk"></div>
+        <div class="dg">
+            <div class="card"><h2>Đang thực hiện</h2><div id="dw"></div></div>
+            <div class="card"><h2>Hoàn thành theo nhóm</h2><div id="dc"></div><h2 style="margin-top:16px">Vừa hoàn thành</h2><div id="dd"></div></div>
+        </div>
+        <div class="dg" style="margin-top:10px">
+            <div class="card">
+                <div class="th2"><h2>Nhân sự</h2><input id="dq" placeholder="Tìm theo tên hoặc vai trò" aria-label="Tìm nhân sự"></div>
+                <div style="overflow-x:auto"><table><thead><tr><th>Nhân sự</th><th>Phòng</th><th>Trạng thái</th><th style="width:110px">Tiến độ</th><th>Đã xử lý</th><th></th></tr></thead><tbody id="dt"></tbody></table></div>
+            </div>
+            <div class="card"><h2>Nhật ký hoạt động</h2><div id="dl"></div></div>
+        </div>
+    </div>
+
     <div class="panel" id="aiOut">
         <div class="ai-head">
             <h2 style="margin:0">Hồ sơ dự án AI (CEO → YouTube)</h2>
             <button id="bAiClose" style="padding:3px 8px">Đóng</button>
         </div>
-        <p id="aiStatus">Nhập yêu cầu ở góc trái và bấm "Giao việc CEO → YouTube".</p>
+        <p id="aiStatus">Nhập yêu cầu ở bảng Giao việc AI và bấm "Giao việc CEO → YouTube".</p>
         <div id="aiCards"></div>
     </div>
+
     <div id="aiCfgBack">
         <div class="panel" id="aiCfg">
             <div class="ai-head">
@@ -86,12 +145,18 @@
             </div>
         </div>
     </div>
-    <div class="panel" id="fc"></div>
+
+    <div id="dp">
+        <button data-k="w" style="grid-area:1/2" aria-label="Đi tới">▲</button>
+        <button data-k="a" style="grid-area:2/1" aria-label="Sang trái">◀</button>
+        <button data-k="s" style="grid-area:2/2" aria-label="Đi lùi">▼</button>
+        <button data-k="d" style="grid-area:2/3" aria-label="Sang phải">▶</button>
+    </div>
     <div class="tip" id="tip"></div>
-    <div class="hint">Kéo trái: di chuyển · Giữ nút con lăn (hoặc chuột phải) và kéo: xoay · Cuộn: zoom tại con trỏ ·
-        WASD hoặc phím mũi tên: đi, giữ Shift để chạy nhanh · Nhấp đúp: bay tới đó</div>
+    <div class="hint" id="hint">Kéo trái: di chuyển · Giữ nút con lăn (hoặc chuột phải) và kéo: xoay · Cuộn: zoom tại con trỏ · WASD hoặc phím mũi tên: đi, giữ Shift để chạy nhanh · Nhấp đúp: bay tới đó</div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
     <script src="src/office3d.js"></script>
     <script src="src/ai-config.js"></script>
     <script src="src/ai-client.js"></script>

@@ -1,7 +1,15 @@
+#aiPanel {
+    display: none;
+    top: calc(58px + env(safe-area-inset-top, 0px));
+    z-index: 12;
+}
+
+#aiPanel.show {
+    display: block;
+}
+
 .ai-box {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid var(--bd);
+    margin-top: 8px;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -45,10 +53,11 @@
     display: none;
     right: 12px;
     left: auto;
-    top: calc(250px + env(safe-area-inset-top, 0px));
+    top: calc(58px + env(safe-area-inset-top, 0px));
     width: min(400px, calc(100% - 24px));
-    max-height: calc(100% - 300px);
+    max-height: calc(100% - 120px);
     overflow: auto;
+    z-index: 13;
 }
 
 .ai-head {
@@ -115,7 +124,7 @@
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, .45);
-    z-index: 20;
+    z-index: 30;
     align-items: center;
     justify-content: center;
     padding: 16px;
@@ -129,7 +138,7 @@
     max-width: none;
     max-height: 88vh;
     overflow: auto;
-    z-index: 21;
+    z-index: 31;
 }
 
 .cfg-grid {

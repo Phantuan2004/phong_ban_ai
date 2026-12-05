@@ -2,9 +2,16 @@
 const walkP = (r, pts) => new Promise(res => walk(r, pts, res));
 const tripP = (a, b, col, onArr) => new Promise(res => trip(a, b, col, () => { onArr && onArr(); }, res));
 
+const aiPanelEl = document.getElementById('aiPanel');
 const aiCardsEl = document.getElementById('aiCards');
 const aiOutEl = document.getElementById('aiOut');
 const aiStatusEl = document.getElementById('aiStatus');
+
+document.getElementById('tAi').onclick = e => {
+    const o = !aiPanelEl.classList.contains('show');
+    aiPanelEl.classList.toggle('show', o);
+    e.currentTarget.setAttribute('aria-pressed', o);
+};
 
 function toggleAiOut(show) {
     const v = show !== undefined ? show : aiOutEl.style.display !== 'block';
@@ -41,9 +48,16 @@ async function runAiYoutubeProject(topic) {
     toggleAiOut(true);
     aiStatusEl.textContent = 'Đang chạy: Bước 1/4 · Sếp tổng phân tích yêu cầu...';
     YT.pr = .05;
+    YT.t0 = now;
     yn++;
 
     try {
+        // Nếu đang ở chế độ nhập vai CEO, chuyển về chế độ bản đồ để CEO tự di chuyển theo quy trình
+        if (typeof setView === 'function' && CEO.ctl) {
+            setView('map');
+        }
+        if (CEO.out && !CEO.w) sit(CEO);
+
         // Bước 1: CEO nhận đề bài & định hướng
         CEO.st(1);
         CEO.work = 1;
@@ -68,6 +82,8 @@ async function runAiYoutubeProject(topic) {
             walkP(CEO, cL).then(() => { sitAt(CEO, -43.2, 6, -Math.PI / 2); CEO.st(6); }),
             walkP(YT.head, yL).then(() => { sitAt(YT.head, -39.5, 7.9, 0); YT.head.st(6); })
         ]);
+        if (typeof mtN !== 'undefined') { mtN++; hist.push([now, 'meet', 'Họp AI #' + mtN + ': CEO → YouTube']); }
+        if (typeof tvOn !== 'undefined') { tvOn = true; mtg(); }
         log('Họp 1-1 tại phòng họp: CEO giao việc cho ' + YT.head.name, purple);
         setCard('yt_head', '2. Trưởng phòng YT · ' + YT.head.name, 'Đang họp...', 'run', 'Đang tiếp nhận chỉ đạo từ CEO và lập kế hoạch chia việc...');
         const headPlan = await callAI(
@@ -79,6 +95,7 @@ async function runAiYoutubeProject(topic) {
         YT.pr = .25;
 
         // Cả 2 về lại phòng làm việc
+        if (typeof tvOn !== 'undefined') { tvOn = false; mtg(); }
         CEO.st(0);
         YT.head.st(0);
         await Promise.all([
@@ -127,11 +144,14 @@ async function runAiYoutubeProject(topic) {
             setCard(o.id, o.label, 'Xong', 'ok', out);
         }
 
-        // Bước 4: Hoàn tất
+        // Bước 4: Hoàn tất & ghi nhận vào Dashboard
         YT.pr = 1;
         vids++;
         subs += Math.round(rnd(800, 2500));
         dash();
+        if (typeof hist !== 'undefined') {
+            hist.push([now, 'yt', 'Video AI #' + vids + ': ' + topic.slice(0, 36), now - (YT.t0 || now)]);
+        }
         YT.head.st(5);
         log('Hoàn tất dự án AI YouTube #' + vids + '!', rd);
         aiStatusEl.textContent = 'Hoàn tất quy trình CEO → Trưởng phòng YouTube → Nhân sự!';
